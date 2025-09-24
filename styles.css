@@ -1,0 +1,113 @@
+:root {
+  --brand-dark: #00231c;
+  --header-bg: #fffeee;
+  --border-lite: #e6e6d6;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: #263238;
+  background: #ffffff;
+}
+
+/* Header */
+.site-header {
+  position: relative;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-lite);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 24px 28px;
+  text-align: center;
+}
+.hamburger-wrap { position: absolute; left: 16px; top: 16px; }
+.hamburger {
+  display: inline-block;
+  width: 36px; height: 28px;
+  cursor: pointer; position: relative;
+}
+.hamburger span,
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--brand-dark);
+  position: absolute; left: 0; right: 0;
+  border-radius: 2px;
+}
+.hamburger span { top: 50%; transform: translateY(-50%); }
+.hamburger::before { top: 0; }
+.hamburger::after { bottom: 0; }
+
+/* Menu Panel */
+#nav-toggle { display: none; }
+.nav-panel {
+  position: absolute; left: 16px; top: 56px; width: 240px;
+  background: var(--header-bg);
+  border: 1px solid var(--border-lite);
+  border-radius: 14px; padding: 8px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  display: none;
+}
+#nav-toggle:checked + label + .nav-panel { display: block; }
+.nav-panel a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--brand-dark);
+  font-family: Roboto, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+.nav-panel a:hover { background: #ffffff; }
+.nav-panel .active { background: #ffffff; }
+
+/* Logo + Name */
+.logo-circle {
+  width: 90px; height: 90px; margin: 0 auto;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--border-lite);
+  display: grid; place-items: center;
+}
+.logo-circle b {
+  color: var(--brand-dark);
+  font-weight: 800;
+  font-family: "Trebuchet MS", Tahoma, Arial, sans-serif;
+  font-size: 28px;
+}
+.brand-title {
+  margin: 12px 0 0;
+  color: var(--brand-dark);
+  font-family: "Trebuchet MS", Tahoma, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.15;
+}
+.brand-sub { margin-top: 4px; font-size: 12px; color: #6b7a75; }
+
+/* Page body */
+.container { max-width: 1100px; margin: 0 auto; padding: 40px 24px 64px; }
+.page-title {
+  color: var(--brand-dark);
+  font-family: "Trebuchet MS", Tahoma, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  margin: 8px 0 16px;
+}
+.page-text { font-size: 16px; line-height: 1.65; color: #37474f; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid #efefdf;
+  text-align: center;
+  padding: 28px 16px;
+  color: #7a7a7a;
+  font-size: 12px;
+}
